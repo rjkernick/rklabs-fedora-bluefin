@@ -43,6 +43,10 @@ dnf5 install -y f3d
 # prefers the slicer's embedded preview; drop 3MF from f3d's entry so they don't compete.
 sed -i 's|model/3mf;\?||' /usr/share/thumbnailers/f3d-plugin-assimp.thumbnailer
 
+### Tailscale (latest stable instead of waiting for Bluefin's weekly stable image;
+# 1.106+ adds the post-quantum WireGuard handshake). Bluefin ships this repo disabled.
+dnf5 upgrade -y --enablerepo=tailscale-stable tailscale
+
 ### Drop third-party repos: updates arrive through image rebuilds, not on the client
 rm -f /etc/yum.repos.d/1password.repo /etc/yum.repos.d/brave-browser.repo
 
